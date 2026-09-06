@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="it" data-tema="scuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calcolo Svapo</title>
+<meta name="description" content="Calcolatore per preparare liquido da svapo: volume finale, rapporto PG/VG, aroma, booster di nicotina.">
+<meta name="theme-color" content="#101418">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="testata">
+  <div class="marchio">
+    <span class="marchio-nome">Calcolo Svapo</span>
+    <span class="marchio-sotto">preparazione liquidi</span>
+  </div>
+  <button type="button" id="tema" class="btn-icona" aria-label="Cambia tema chiaro o scuro">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="ico-luna" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/><g class="ico-sole"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></g></svg>
+  </button>
+</header>
+
+<main>
+
+<section class="scena" aria-label="Anteprima del liquido nella boccetta e nell'atomizzatore">
+  <div class="scena-piano">
+  <svg id="banco" viewBox="0 0 420 348" role="img" aria-labelledby="bancoTit bancoDesc">
+    <title id="bancoTit">Box SBS con atomizzatore MTL e boccetta da 60 ml</title>
+    <desc id="bancoDesc">La boccetta mostra a strati quanto VG, PG, aroma e base nicotinata compongono il liquido calcolato.</desc>
+    <defs>
+      <linearGradient id="metallo" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#5c646b"/><stop offset="0.12" stop-color="#aab3ba"/>
+        <stop offset="0.34" stop-color="#e6ebee"/><stop offset="0.52" stop-color="#b6bfc6"/>
+        <stop offset="0.74" stop-color="#8c959c"/><stop offset="0.9" stop-color="#c2cad0"/>
+        <stop offset="1" stop-color="#5a6167"/>
+      </linearGradient>
+      <linearGradient id="metallo2" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#4e565c"/><stop offset="0.2" stop-color="#9aa3aa"/>
+        <stop offset="0.45" stop-color="#dfe5e9"/><stop offset="0.7" stop-color="#98a1a8"/>
+        <stop offset="1" stop-color="#525a60"/>
+      </linearGradient>
+      <linearGradient id="delrin" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#15181b"/><stop offset="0.35" stop-color="#3a4046"/>
+        <stop offset="0.6" stop-color="#23282c"/><stop offset="1" stop-color="#101315"/>
+      </linearGradient>
+      <linearGradient id="vetro" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#ffffff" stop-opacity="0.30"/>
+        <stop offset="0.25" stop-color="#ffffff" stop-opacity="0.06"/>
+        <stop offset="0.75" stop-color="#0d1114" stop-opacity="0.18"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity="0.22"/>
+      </linearGradient>
+      <linearGradient id="plastica" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#ffffff" stop-opacity="0.42"/>
+        <stop offset="0.3" stop-color="#ffffff" stop-opacity="0.10"/>
+        <stop offset="0.72" stop-color="#0b0f12" stop-opacity="0.16"/>
+        <stop offset="0.93" stop-color="#ffffff" stop-opacity="0.30"/>
+        <stop offset="1" stop-color="#0b0f12" stop-opacity="0.20"/>
+      </linearGradient>
+      <linearGradient id="schermo" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0d1418"/><stop offset="1" stop-color="#05080a"/>
+      </linearGradient>
+      <clipPath id="ritagliaBoccetta">
+        <path d="M252 152 q0-16 14-24 h88 q14 8 14 24 v140 q0 22-58 22 t-58-22 z"/>
+      </clipPath>
+      <clipPath id="ritagliaTank"><rect x="66" y="88" width="42" height="46"/></clipPath>
+      <clipPath id="ritagliaSquonk"><rect x="58" y="184" width="46" height="112" rx="9"/></clipPath>
+    </defs>
+
+    <ellipse class="ombra" cx="112" cy="326" rx="78" ry="11"/>
+    <ellipse class="ombra" cx="312" cy="330" rx="66" ry="10"/>
+
+    <g class="fumo">
+      <path d="M85 44 q-11-14 0-25 q11-11 2-21" fill="none" stroke="#c8d2d8" stroke-width="4" stroke-linecap="round"/>
+      <path d="M97 40 q12-12 2-23" fill="none" stroke="#c8d2d8" stroke-width="3.4" stroke-linecap="round" style="animation-delay:2.4s"/>
+      <path d="M75 40 q-9-11 1-19" fill="none" stroke="#c8d2d8" stroke-width="3" stroke-linecap="round" style="animation-delay:4.1s"/>
+    </g>
+
+    <path d="M80 76 q1-16 4-22 h8 q3 6 4 22 z" fill="url(#delrin)"/>
+    <rect x="78" y="72" width="16" height="8" rx="2.5" fill="url(#delrin)"/>
+    <rect x="63" y="78" width="46" height="12" rx="2" fill="url(#metallo2)"/>
+    <g class="zigrino">
+      <path d="M67 79v10M71 79v10M75 79v10M79 79v10M83 79v10M87 79v10M91 79v10M95 79v10M99 79v10M103 79v10"/>
+    </g>
+    <rect x="66" y="88" width="42" height="46" fill="#0e1215" opacity="0.35"/>
+    <g clip-path="url(#ritagliaTank)">
+      <rect id="tankLiq" x="66" y="104" width="42" height="30" fill="#e8a33f"/>
+      <ellipse id="tankMen" cx="87" cy="104" rx="21" ry="3.4" fill="#ffffff" opacity="0.28"/>
+      <rect x="82" y="88" width="10" height="46" fill="url(#metallo2)"/>
+    </g>
+    <rect x="66" y="88" width="42" height="46" fill="url(#vetro)"/>
+    <rect x="66" y="88" width="42" height="46" fill="none" stroke="#6c757c" stroke-width="1.2"/>
+    <rect x="63" y="132" width="46" height="16" rx="2" fill="url(#metallo2)"/>
+    <g fill="#191d21"><circle cx="72" cy="140" r="2.6"/><circle cx="80" cy="140" r="2.6"/><circle cx="88" cy="140" r="2.6"/></g>
+    <rect x="60" y="148" width="52" height="7" rx="2" fill="url(#metallo)"/>
+
+    <rect x="40" y="152" width="140" height="168" rx="16" fill="url(#metallo)"/>
+    <rect x="40" y="152" width="140" height="168" rx="16" fill="none" stroke="#454c52" stroke-width="1.2"/>
+    <rect x="46" y="158" width="7" height="156" rx="3.5" fill="#ffffff" opacity="0.35"/>
+    <rect x="168" y="158" width="6" height="156" rx="3" fill="#20262b" opacity="0.45"/>
+    <g fill="#7c858c"><circle cx="50" cy="162" r="2.4"/><circle cx="170" cy="162" r="2.4"/><circle cx="50" cy="310" r="2.4"/><circle cx="170" cy="310" r="2.4"/></g>
+
+    <rect x="58" y="184" width="46" height="112" rx="9" fill="#0f1316" opacity="0.4"/>
+    <g clip-path="url(#ritagliaSquonk)"><rect id="squonkLiq" x="58" y="230" width="46" height="66" fill="#e8a33f"/></g>
+    <rect x="58" y="184" width="46" height="112" rx="9" fill="url(#plastica)"/>
+    <rect x="58" y="184" width="46" height="112" rx="9" fill="none" stroke="#5f686e" stroke-width="1.2"/>
+
+    <circle cx="141" cy="196" r="19" fill="url(#metallo2)"/>
+    <circle cx="141" cy="196" r="19" fill="none" stroke="#3f464c" stroke-width="1.2"/>
+    <circle cx="141" cy="196" r="9" fill="#8d969d"/>
+    <circle cx="137" cy="192" r="3.4" fill="#e9eef1" opacity="0.6"/>
+    <rect x="118" y="230" width="46" height="40" rx="4" fill="url(#schermo)" stroke="#3d444a" stroke-width="1.2"/>
+    <text id="scrNic" class="scr scr-g" x="141" y="248" text-anchor="middle">3.0 mg</text>
+    <text id="scrPgVg" class="scr scr-s" x="141" y="262" text-anchor="middle">50/50</text>
+
+    <path d="M303 66 q0-8 3-9 h6 q3 1 3 9 v34 h-12 z" fill="url(#delrin)"/>
+    <path d="M298 100 h22 v14 q0 8-11 12 t-11-12 z" fill="url(#delrin)"/>
+    <path d="M252 152 q0-16 14-24 h88 q14 8 14 24 v140 q0 22-58 22 t-58-22 z" fill="#dfe6ea" opacity="0.22"/>
+    <g clip-path="url(#ritagliaBoccetta)"><g id="strati"></g></g>
+    <path d="M252 152 q0-16 14-24 h88 q14 8 14 24 v140 q0 22-58 22 t-58-22 z" fill="url(#plastica)"/>
+    <path d="M252 152 q0-16 14-24 h88 q14 8 14 24 v140 q0 22-58 22 t-58-22 z" fill="none" stroke="#8e979d" stroke-width="1.4"/>
+    <rect x="262" y="160" width="9" height="132" rx="4.5" fill="#ffffff" opacity="0.45"/>
+    <rect x="358" y="170" width="5" height="110" rx="2.5" fill="#ffffff" opacity="0.18"/>
+    <g class="tacche">
+      <path d="M344 176h14M348 204h10M344 232h14M348 260h10M344 288h14"/>
+    </g>
+    <text class="grad" x="338" y="180" text-anchor="end">50</text>
+    <text class="grad" x="338" y="236" text-anchor="end">30</text>
+    <text class="grad" x="338" y="292" text-anchor="end">10</text>
+    <rect x="272" y="238" width="60" height="46" rx="6" fill="#f3f6f7" opacity="0.85"/>
+    <text id="etiVol" class="eti eti-g" x="302" y="262" text-anchor="middle">60</text>
+    <text class="eti eti-s" x="302" y="276" text-anchor="middle">ml</text>
+  </svg>
+  </div>
+  <ul class="legenda" id="legenda"></ul>
+</section>
+
+<section class="pannello">
+  <h2>Liquido finale</h2>
+  <div class="campo">
+    <label for="vol">Quantità da preparare (ml)</label>
+    <input type="number" id="vol" value="60" min="1" step="1" inputmode="decimal">
+    <div class="rapide" id="volRapide"></div>
+  </div>
+</section>
+
+<section class="pannello">
+  <h2>Rapporto PG / VG</h2>
+  <div class="duo">
+    <div class="campo">
+      <label for="ratioSel">Preimpostato</label>
+      <select id="ratioSel">
+        <option value="50">50 / 50</option>
+        <option value="60">60 / 40</option>
+        <option value="70">70 / 30</option>
+        <option value="40">40 / 60</option>
+        <option value="30">30 / 70</option>
+        <option value="20">20 / 80</option>
+        <option value="custom">A mano</option>
+      </select>
+    </div>
+    <div class="campo">
+      <label for="pgNum">PG %</label>
+      <input type="number" id="pgNum" value="50" min="0" max="100" step="1" inputmode="decimal">
+    </div>
+  </div>
+  <input type="range" id="pgRange" min="0" max="100" step="1" value="50" aria-label="Percentuale di PG">
+  <p class="nota" id="ratioOut"></p>
+</section>
+
+<section class="pannello">
+  <h2>Aroma</h2>
+  <div class="duo">
+    <div class="campo">
+      <label for="aromaMl">Booster di aroma (ml)</label>
+      <input type="number" id="aromaMl" value="10" min="0" step="0.5" inputmode="decimal">
+    </div>
+    <div class="campo">
+      <label for="aromaPerc">Sul totale (%)</label>
+      <input type="number" id="aromaPerc" value="16.67" min="0" max="100" step="0.5" inputmode="decimal">
+    </div>
+  </div>
+  <div class="campo">
+    <label for="aromaBase">Base dell'aroma</label>
+    <select id="aromaBase">
+      <option value="1">PG 100%</option>
+      <option value="0.5">50 / 50</option>
+      <option value="0">VG 100%</option>
+    </select>
+  </div>
+</section>
+
+<section class="pannello">
+  <h2>Nicotina</h2>
+  <div class="duo">
+    <div class="campo">
+      <label for="nicTarget">Nel liquido finito (mg/ml)</label>
+      <input type="number" id="nicTarget" value="3" min="0" step="0.5" inputmode="decimal">
+    </div>
+    <div class="campo">
+      <label for="nBoost">Numero di booster</label>
+      <input type="number" id="nBoost" value="0.9" min="0" step="0.1" inputmode="decimal">
+    </div>
+  </div>
+  <p class="nota">Cambia uno dei due e l'altro si aggiorna da solo.</p>
+  <div class="duo">
+    <div class="campo">
+      <label for="boostMg">Forza del booster (mg/ml)</label>
+      <input type="number" id="boostMg" value="20" min="1" step="1" list="forze" inputmode="decimal">
+      <datalist id="forze"><option value="20"></option><option value="18"></option><option value="12"></option><option value="10"></option><option value="9"></option></datalist>
+    </div>
+    <div class="campo">
+      <label for="boostMl">Volume booster (ml)</label>
+      <input type="number" id="boostMl" value="10" min="0.5" step="0.5" inputmode="decimal">
+    </div>
+  </div>
+  <div class="campo">
+    <label for="boostBase">Base del booster</label>
+    <select id="boostBase">
+      <option value="0.5">50 / 50</option>
+      <option value="1">PG 100%</option>
+      <option value="0">VG 100%</option>
+    </select>
+  </div>
+</section>
+
+<section class="pannello risultato">
+  <h2>Cosa mettere nella boccetta</h2>
+  <ul class="griglia" id="griglia">
+    <li class="voce" data-c="pg"><span class="voce-nome">PG da aggiungere</span><span class="voce-ml" id="oPG">–</span><span class="voce-sec" id="gPG"></span></li>
+    <li class="voce" data-c="vg"><span class="voce-nome">VG da aggiungere</span><span class="voce-ml" id="oVG">–</span><span class="voce-sec" id="gVG"></span></li>
+    <li class="voce" data-c="ar"><span class="voce-nome">Aroma</span><span class="voce-ml" id="oAR">–</span><span class="voce-sec" id="gAR"></span></li>
+    <li class="voce" data-c="ni"><span class="voce-nome">Base nicotinata</span><span class="voce-ml" id="oNI">–</span><span class="voce-sec" id="gNI"></span></li>
+  </ul>
+  <p class="totale" id="tot"></p>
+  <p class="avviso" id="avviso" hidden></p>
+  <div class="azioni">
+    <button type="button" id="bArrotonda" aria-pressed="false">Arrotonda</button>
+    <button type="button" id="bGocce" aria-pressed="false">Gocce</button>
+    <button type="button" id="bCopia">Copia riepilogo</button>
+    <button type="button" id="bReset" class="btn-quieto">Azzera</button>
+  </div>
+</section>
+
+<section class="pannello">
+  <h2>Ricette salvate</h2>
+  <div class="duo">
+    <div class="campo">
+      <label for="recName">Nome</label>
+      <input type="text" id="recName" placeholder="Tabacco MTL 60" maxlength="40">
+    </div>
+    <div class="campo campo-fondo">
+      <button type="button" id="bSalva">Salva ricetta</button>
+    </div>
+  </div>
+  <p class="errore" id="recErr" hidden></p>
+  <ul class="ricette" id="ricette"></ul>
+</section>
+
+<p class="disclaimer">La nicotina è una sostanza tossica: lavora con guanti e occhiali, tieni tutto lontano da bambini e animali. I calcoli sono volumetrici, controlla sempre quello che stai versando.</p>
+
+</main>
+
+<div class="brindisi" id="brindisi" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
