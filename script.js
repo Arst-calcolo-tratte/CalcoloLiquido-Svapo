@@ -57,6 +57,7 @@
 
   function disegnaStrati(voci, V) {
     var g = el('strati');
+    if (!g) return;
     while (g.firstChild) g.removeChild(g.firstChild);
     var alto = 136, basso = 312, H = basso - alto, y = basso;
     var ns = 'http://www.w3.org/2000/svg';
@@ -159,11 +160,11 @@
 
     disegnaStrati(voci, V);
     var mix = miscela(voci);
-    el('tankLiq').setAttribute('fill', mix);
-    el('squonkLiq').setAttribute('fill', mix);
+    var tL = el('tankLiq'); if (tL) tL.setAttribute('fill', mix);
+    var sL = el('squonkLiq'); if (sL) sL.setAttribute('fill', mix);
     el('scrNic').textContent = f1(nic) + ' mg';
     el('scrPgVg').textContent = Math.round(pg) + '/' + Math.round(vg);
-    el('etiVol').textContent = V % 1 === 0 ? V : f1(V);
+    var eV = el('etiVol'); if (eV) eV.textContent = V % 1 === 0 ? V : f1(V);
 
     el('legenda').innerHTML = voci.slice().reverse().map(function (v) {
       return '<li><i style="background:' + v.colore + '"></i>' + v.id + ' <b>' + f2(v.ml) + ' ml</b></li>';
